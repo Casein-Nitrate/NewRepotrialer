@@ -1,0 +1,1 @@
+export type MessageKind = "chat" | "same_here" | "reaction";\nexport interface RoomMessage { id: string; sender: string; color: string; text: string; kind: MessageKind; createdAt: number; }\nexport interface RoomConfig { igniteThreshold: number; fadeGraceSeconds: number; maxMessageChars: number; heartbeatSeconds: number; }\n
