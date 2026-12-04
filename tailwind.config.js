@@ -1,0 +1,1 @@
+/** @type {import('tailwindcss').Config} */\nexport default { content: ["./index.html", "./src/**/*.{ts,tsx}"], theme: { extend: { colors: { ink: "#11110f", paper: "#f5f2eb", acid: "#d7ff64" }, fontFamily: { display: ["Arial", "sans-serif"] } } }, plugins: [] };
