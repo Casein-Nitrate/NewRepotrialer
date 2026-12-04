@@ -1,15 +1,8 @@
 import { createClient } from "@supabase/supabase-js";
 import { IGNITE_THRESHOLD, FADE_GRACE_SECONDS, HEARTBEAT_SECONDS, MAX_MESSAGE_CHARS } from "../../src/lib/core/constants";
+import { pageKey } from "../../src/lib/core/pagekey";
 
 type Config = { supabaseUrl?: string; supabaseAnonKey?: string };
-const pageKey = async (input: string) => {
-  const url = new URL(input); url.hash = ""; url.username = ""; url.password = "";
-  url.hostname = url.hostname.toLowerCase().replace(/^www\./, "");
-  for (const key of [...url.searchParams.keys()]) if (/^(utm_.+|fbclid|gclid|dclid)$/i.test(key)) url.searchParams.delete(key);
-  url.searchParams.sort();
-  const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(url.toString()));
-  return [...new Uint8Array(hash).slice(0,16)].map(x=>x.toString(16).padStart(2,"0")).join("");
-};
 void (async () => {
 const config = await chrome.storage.local.get(["supabaseUrl","supabaseAnonKey"]) as Config;
 if (!config.supabaseUrl || !config.supabaseAnonKey || !/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(config.supabaseUrl)) {
