@@ -1,1 +1,9 @@
-node_modules\ndist\ndist-extension\n.env\n.env.*\n!.env.example\n*.zip\n.DS_Store\ncoverage\n
+node_modules
+dist
+dist-extension
+.env
+.env.*
+!.env.example
+*.zip
+.DS_Store
+coverage
