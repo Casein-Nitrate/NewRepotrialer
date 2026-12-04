@@ -10,7 +10,8 @@ const pageKey = async (input: string) => {
   const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(url.toString()));
   return [...new Uint8Array(hash).slice(0,16)].map(x=>x.toString(16).padStart(2,"0")).join("");
 };
-void (async () => {\nconst config = await chrome.storage.local.get(["supabaseUrl","supabaseAnonKey"]) as Config;
+void (async () => {
+const config = await chrome.storage.local.get(["supabaseUrl","supabaseAnonKey"]) as Config;
 if (!config.supabaseUrl || !config.supabaseAnonKey || !/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(config.supabaseUrl)) {
   // Deliberately silent until configured and a room actually ignites.
 } else if (location.protocol === "http:" || location.protocol === "https:") {
@@ -69,4 +70,5 @@ if (!config.supabaseUrl || !config.supabaseAnonKey || !/^https:\/\/[a-z0-9-]+\.s
     window.addEventListener("pagehide",()=>{window.clearInterval(heartbeat);void pulse.untrack();void room?.unsubscribe();void pulse.unsubscribe();},{once:true});
   }
 }
-\n})();\n
+
+})();
