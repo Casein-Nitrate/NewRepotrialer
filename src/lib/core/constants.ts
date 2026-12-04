@@ -1,0 +1,1 @@
+export const IGNITE_THRESHOLD = 3;\nexport const FADE_GRACE_SECONDS = 60;\nexport const MAX_MESSAGE_CHARS = 280;\nexport const HEARTBEAT_SECONDS = 30;\nexport const REPORT_RETENTION_DAYS = 7;\nexport const REACTIONS = ["👀", "😂", "😱", "🙏", "🔥", "❤️"] as const;\n
