@@ -18,7 +18,7 @@ if (!config.supabaseUrl || !config.supabaseAnonKey || !/^https:\/\/[a-z0-9-]+\.s
     let room: ReturnType<typeof supabase.channel> | null = null;
     let panel: HTMLDivElement | null = null;
     let shadowRoot: ShadowRoot | null = null;
-    let fadeTimer: ReturnType<typeof setTimeout> | null = null;
+    let fadeTimer: number | null = null;
     let joined = false;
     const renderCount = async () => {
       const count = Object.keys(pulse.presenceState()).length;
@@ -26,7 +26,8 @@ if (!config.supabaseUrl || !config.supabaseAnonKey || !/^https:\/\/[a-z0-9-]+\.s
         if (fadeTimer) clearTimeout(fadeTimer);
         if (!joined) {
           joined = true;
-          await supabase.functions.invoke("join-room", { body: { page_key: key } });
+          const { error: joinError } = await supabase.functions.invoke("join-room", { body: { page_key: key } });
+          if (joinError) { joined = false; return; }
           room = supabase.channel(`room:${key}`, { config: { private: true } });
           room.on("broadcast", { event: "message" }, ({ payload }) => appendMessage(payload as Record<string,string>));
           await room.subscribe();
