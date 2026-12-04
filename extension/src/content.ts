@@ -10,11 +10,11 @@ const pageKey = async (input: string) => {
   const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(url.toString()));
   return [...new Uint8Array(hash).slice(0,16)].map(x=>x.toString(16).padStart(2,"0")).join("");
 };
-const config = await chrome.storage.local.get(["supabaseUrl","supabaseAnonKey"]) as Config;
+void (async () => {\nconst config = await chrome.storage.local.get(["supabaseUrl","supabaseAnonKey"]) as Config;
 if (!config.supabaseUrl || !config.supabaseAnonKey || !/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(config.supabaseUrl)) {
   // Deliberately silent until configured and a room actually ignites.
 } else if (location.protocol === "http:" || location.protocol === "https:") {
-  const supabase = createClient(config.supabaseUrl, config.supabaseAnonKey, { auth: { persistSession: true, autoRefreshToken: true, storage: chrome.storage.local as never } });
+  const supabase = createClient(config.supabaseUrl, config.supabaseAnonKey, { auth: { persistSession: true, autoRefreshToken: true, storage: { getItem: async (key: string) => (await chrome.storage.local.get(key))[key] ?? null, setItem: async (key: string, value: string) => { await chrome.storage.local.set({ [key]: value }); }, removeItem: async (key: string) => { await chrome.storage.local.remove(key); } } } });
   const key = await pageKey(location.href);
   const auth = await supabase.auth.getSession();
   if (!auth.data.session) await supabase.auth.signInAnonymously();
@@ -69,3 +69,4 @@ if (!config.supabaseUrl || !config.supabaseAnonKey || !/^https:\/\/[a-z0-9-]+\.s
     window.addEventListener("pagehide",()=>{window.clearInterval(heartbeat);void pulse.untrack();void room?.unsubscribe();void pulse.unsubscribe();},{once:true});
   }
 }
+\n})();\n
