@@ -1,0 +1,7 @@
+import { IGNITE_THRESHOLD } from "../../src/lib/core/constants";
+const host = document.createElement("div"); host.id = "murmur-root"; host.style.position = "fixed"; host.style.zIndex = "2147483647"; host.style.right = "18px"; host.style.bottom = "18px"; document.documentElement.append(host);
+const shadow = host.attachShadow({ mode: "closed" });
+const style = document.createElement("style"); style.textContent = `:host{all:initial}button{font:600 12px Arial;background:#d7ff64;color:#111;border:0;border-radius:24px;padding:12px 17px;box-shadow:0 5px 24px #0005;cursor:pointer}section{font:13px Arial;background:#171714;color:#f5f2eb;border:1px solid #ffffff30;padding:18px;width:260px;margin-bottom:10px;box-shadow:0 8px 40px #0008}h3{margin:0 0 8px}p{color:#aaa;line-height:1.5;font-size:12px}small{color:#d7ff64}`;
+shadow.append(style); const panel = document.createElement("section"); panel.hidden = true; panel.innerHTML = `<h3>murmur<span style="color:#d7ff64">.</span></h3><small>FLASH ROOM</small><p>Waiting for ${IGNITE_THRESHOLD} people on this page. Murmur stays quiet until there’s a room.</p>`; shadow.append(panel);
+const toggle = document.createElement("button"); toggle.textContent = "murmur · quiet"; toggle.addEventListener("click",()=>{panel.hidden=!panel.hidden;toggle.textContent=panel.hidden?"murmur · quiet":"close room"}); shadow.append(toggle);
+chrome.runtime.sendMessage({type:"MURMUR_PAGE_INFO",url:location.href,title:document.title});
