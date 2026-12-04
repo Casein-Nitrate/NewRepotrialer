@@ -1,0 +1,1 @@
+node_modules\ndist\ndist-extension\n.env\n.env.*\n!.env.example\n*.zip\n.DS_Store\ncoverage\n
