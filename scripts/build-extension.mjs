@@ -6,6 +6,7 @@ await mkdir(out, { recursive: true });
 await build({ entryPoints: ["extension/src/background.ts"], bundle: true, outfile: out + "/background.js", platform: "browser", target: "chrome120", format: "iife" });
 await build({ entryPoints: ["extension/src/content.ts"], bundle: true, outfile: out + "/content.js", platform: "browser", target: "chrome120", format: "iife" });
 await build({ entryPoints: ["extension/src/popup.ts"], bundle: true, outfile: out + "/popup.js", platform: "browser", target: "chrome120", format: "iife" });
+await build({ entryPoints: ["extension/src/options.ts"], bundle: true, outfile: out + "/options.js", platform: "browser", target: "chrome120", format: "iife" });
 await cp("extension/public", out, { recursive: true });
 const manifest = JSON.parse(await readFile(out + "/manifest.json", "utf8"));
 await writeFile(out + "/manifest.json", JSON.stringify(manifest, null, 2));
