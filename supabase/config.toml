@@ -1,0 +1,19 @@
+project_id = "vmhysiwonseaqboobvin"
+
+[api]
+enabled = true
+
+[functions.join-room]
+verify_jwt = true
+
+[functions.send-message]
+verify_jwt = true
+
+[functions.track-event]
+verify_jwt = true
+
+[functions.report-message]
+verify_jwt = true
+
+[functions.room-heartbeat]
+verify_jwt = true
