@@ -1,1 +1,41 @@
-{"manifest_version":3,"name":"Murmur — Flash Rooms","version":"0.1.0","description":"A live, anonymous room for people on the same page right now.","permissions":["storage","tabs"],"host_permissions":["https://*.supabase.co/*"],"background":{"service_worker":"background.js"},"action":{"default_popup":"popup.html","default_title":"Murmur"},"content_scripts":[{"matches":["http://*/*","https://*/*"],"js":["content.js"],"run_at":"document_idle"}],"commands":{"_execute_action":{"suggested_key":{"default":"Alt+M"},"description":"Open Murmur"}}}
+{
+  "manifest_version": 3,
+  "name": "Murmur — Flash Rooms",
+  "version": "0.1.0",
+  "description": "A live, anonymous room for people on the same page right now.",
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://*.supabase.co/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Murmur"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+M"
+      },
+      "description": "Open Murmur"
+    }
+  },
+  "options_page": "options.html"
+}
